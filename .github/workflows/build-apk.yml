@@ -10,6 +10,9 @@ jobs:
           unzip -o "*.zip" -d project_src
           cp -r project_src/ScarletGambitAssistant/. .
           rm -rf project_src
+      - name: Update Gemini model
+        run: |
+          sed -i 's/gemini-2.5-flash/gemini-3.5-flash-lite/g' app/src/main/java/com/example/scarletgambit/data/GeminiVisionClient.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
